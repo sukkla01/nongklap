@@ -108,7 +108,7 @@ dialog p{margin:0;font-size:18px;max-width:640px}#do{color:var(--soft)}
 <script src="people.js"></script>
 <script>{
 const $=i=>document.getElementById(i),C=[['gov','ราชการและท้องถิ่น'],['med','สาธารณสุข'],['edu','การศึกษา'],['mil','ทหาร'],['pol','ตำรวจ'],['ret','ข้าราชการบำนาญ']];
-const P=PEOPLE.map(([name,pos,org,c])=>({name,pos,org,c}));
+const P=PEOPLE.map(([name,pos,org,c,rank])=>({name,pos,org,c,rank}));
 // sheets of c by r portraits, in PEOPLE order
 const pic=(s,i,c,r)=>`background:#1560c8 url(${s}${i/(c*r)|0}.webp) ${i%c/(c-1)*100}% ${(i%(c*r)/c|0)/(r-1)*100}%/${c*100}% ${r*100}%`;
 const tile=i=>`<i style="${pic('t',i,5,4)}"></i>`;
@@ -117,12 +117,13 @@ const BR=/(?=\(ไทย|อาชีวศึกษาพิจิตร|ศร
 const ws=s=>s.replace(/ (?=[0-9๐-๙-])/g,'\u00a0').split(' ').map(t=>t.split(BR).reduce((a,w)=>{const l=a.at(-1);if(l&&(/(อำเภอ|จังหวัด|เมือง|โรงเรียน)$/.test(l)||l.length<5||w.length<4))a[a.length-1]+=w;else a.push(w);return a},[]).map(w=>`<span class="w">${w}</span>`).join('')).join(' ');
 const key=s=>s.replace(/\s+/g,'').toLowerCase();
 const card=i=>{const p=P[i];return `<li><button class="card" data-i="${i}"><span class="ph">${tile(i)}</span><span class="tx"><b>${ws(p.name)}</b>${ws(p.pos)}<span class="o">${ws(p.org)}</span></span></button></li>`};
+const ci=i=>C.findIndex(c=>c[0]==P[i].c);
 let cat='',shown=[],at=0;
 $('rows').innerHTML=[0,1,2,3,4,5].map(r=>{const t=Array.from({length:16},(_,k)=>tile((r*16+k)%99)).join('');return `<div class="row">${t}</div>`}).join('');
 $('cats').innerHTML=[['','ทั้งหมด'],...C].map(([k,t])=>`<button id="c-${k||'all'}" data-k="${k}">${t} ${k?P.filter(p=>p.c==k).length:P.length}</button>`).join('');
 const draw=()=>{const q=key($('q').value);
 for(const b of $('cats').children)b.setAttribute('aria-pressed',b.dataset.k==cat);
-const pick=k=>P.map((p,i)=>i).filter(i=>(!k||P[i].c==k)&&key(P[i].name+P[i].pos+P[i].org).includes(q));
+const pick=k=>P.map((p,i)=>i).filter(i=>(!k||P[i].c==k)&&key(P[i].name+P[i].pos+P[i].org).includes(q)).sort((a,b)=>ci(a)-ci(b)||P[a].rank-P[b].rank||a-b);
 if(!cat&&!q){$('list').innerHTML=C.map(([k,t])=>{const a=pick(k);return `<section><div class="hd"><h2>${t} <small>${a.length} ท่าน</small></h2></div><ul class="grid">${a.map(card).join('')}</ul></section>`}).join('');return}
 const a=pick(cat),t=cat?C.find(c=>c[0]==cat)[1]:'ผลการค้นหา';
 $('list').innerHTML=a.length?`<section><div class="hd"><h2>${t} <small>${a.length} ท่าน</small></h2></div><ul class="grid">${a.map(card).join('')}</ul></section>`:'<p id="none">ไม่พบรายชื่อที่ค้นหา ลองพิมพ์เฉพาะชื่อหรือนามสกุล</p>'};
