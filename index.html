@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <title>หอเกียรติยศตำบลหนองกลับ</title>
-<meta name="description" content="หอเกียรติยศตำบลหนองกลับ ฉบับออนไลน์ รวมภาพ ชื่อ และตำแหน่งของทั้ง 99 ท่าน">
+<meta name="description" content="หอเกียรติยศตำบลหนองกลับ ฉบับออนไลน์ รวมภาพ ชื่อ และตำแหน่งของทั้ง 100 ท่าน">
 <meta property="og:title" content="หอเกียรติยศตำบลหนองกลับ">
 <meta property="og:description" content="ฉบับออนไลน์ บันทึกไว้เมื่อวันที่ 1 มกราคม 2570">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -48,7 +48,7 @@ header #hits{margin:18px 0 0;font-size:17px;color:var(--soft)}#hits b{color:var(
 <div class="cta"><svg viewBox="28 0 144 136" aria-hidden="true"><g fill="#f3cd74"><path d="M0 0C-13-5-15-20-7-29 3-22 7-9 0 0Z" transform="translate(92 112) rotate(-62)"/><path d="M0 0C-13-5-15-20-7-29 3-22 7-9 0 0Z" transform="translate(74 101) rotate(-48)"/><path d="M0 0C-13-5-15-20-7-29 3-22 7-9 0 0Z" transform="translate(60 85) rotate(-32)"/><path d="M0 0C-13-5-15-20-7-29 3-22 7-9 0 0Z" transform="translate(52 66) rotate(-14)"/><path d="M0 0C-13-5-15-20-7-29 3-22 7-9 0 0Z" transform="translate(52 46) rotate(6)"/><path d="M0 0C-13-5-15-20-7-29 3-22 7-9 0 0Z" transform="translate(60 28) rotate(26)"/><g transform="matrix(-1 0 0 1 200 0)"><path d="M0 0C-13-5-15-20-7-29 3-22 7-9 0 0Z" transform="translate(92 112) rotate(-62)"/><path d="M0 0C-13-5-15-20-7-29 3-22 7-9 0 0Z" transform="translate(74 101) rotate(-48)"/><path d="M0 0C-13-5-15-20-7-29 3-22 7-9 0 0Z" transform="translate(60 85) rotate(-32)"/><path d="M0 0C-13-5-15-20-7-29 3-22 7-9 0 0Z" transform="translate(52 66) rotate(-14)"/><path d="M0 0C-13-5-15-20-7-29 3-22 7-9 0 0Z" transform="translate(52 46) rotate(6)"/><path d="M0 0C-13-5-15-20-7-29 3-22 7-9 0 0Z" transform="translate(60 28) rotate(26)"/></g><path d="M100 22 112.500 52.800 145.700 55.200 120.200 76.600 128.200 108.800 100 91.200 71.800 108.800 79.800 76.600 54.300 55.200 87.500 52.800Z" transform="translate(20 15) scale(.8)"/></g></svg>
 <h1><span class="w">หอเกียรติยศ</span><span class="w">ตำบลหนองกลับ</span></h1>
 <p><span class="w">ฉบับออนไลน์</span> <span class="w">บันทึกไว้เมื่อวันที่ 1 มกราคม 2570</span></p>
-<a class="btn on" href="#roll">ชมทั้ง 99 ท่าน</a>
+<a class="btn on" href="#roll">ชมทั้ง 100 ท่าน</a>
 <p id="hits" hidden>ผู้เข้าชม <b id="hn"></b> ครั้ง</p></div></header>
 
 <style>
@@ -113,13 +113,13 @@ const P=PEOPLE.map(([name,pos,org,c,rank])=>({name,pos,org,c,rank}));
 const pic=(s,i,c,r)=>`background:#1560c8 url(${s}${i/(c*r)|0}.webp) ${i%c/(c-1)*100}% ${(i%(c*r)/c|0)/(r-1)*100}%/${c*100}% ${r*100}%`;
 const tile=i=>`<i style="${pic('t',i,5,4)}"></i>`;
 // Thai line breaks: break only at spaces or before these whole words; numbers stay with the word before
-const BR=/(?=\(ไทย|อาชีวศึกษาพิจิตร|ศรีสำโรง|สุโขทัย|อนันต์วิทยา|สวรรคโลก|หลวงวิทยา|สารสนเทศ|กรุงเทพ|ตำรวจภูธร|ช่วยรบ|เมืองสวรรคโลก|ประชาสรรค์|เขาแก้ว|กัญญารัตน์|กองพันทหาร|สารวัตรที่|ราชวัลลภ|รักษาพระองค์|ส่วนตำบล|ประจำศาล|และครอบครัว|ชำนาญการ|ปฏิบัติการ|โรงเรียน|กองพล|สิ่งอุปกรณ์|กลุ่มงาน|และพัฒนา|ศูนย์ข่าว|เทคโนโลยี|พัฒนาชุมชน|ตรวจสอบ|เขตพื้นที่|มัธยม|การอาชีว|คณะกรรมการ|ช่วยเหลือ|และกู้ภัย|ฝูงบิน|กองพันสรรพาวุธ|กระสุน|สรรพากร|พื้นที่|อำเภอ|จังหวัด|บ้าน|เด็กเล็ก|กระทรวง|ภาคพื้น|นโยบาย|และแผน|และบัญชี|มหาวิทยาลัย|นครบาล|ควบคุม|อำนวยวิทย์|วิทยาคม|ราษฎร์)/;
+const BR=/(?=ฝ่ายอำนวยการ|\(ไทย|อาชีวศึกษาพิจิตร|ศรีสำโรง|สุโขทัย|อนันต์วิทยา|สวรรคโลก|หลวงวิทยา|สารสนเทศ|กรุงเทพ|ตำรวจภูธร|ช่วยรบ|เมืองสวรรคโลก|ประชาสรรค์|เขาแก้ว|กัญญารัตน์|กองพันทหาร|สารวัตรที่|ราชวัลลภ|รักษาพระองค์|ส่วนตำบล|ประจำศาล|และครอบครัว|ชำนาญการ|ปฏิบัติการ|โรงเรียน|กองพล|สิ่งอุปกรณ์|กลุ่มงาน|และพัฒนา|ศูนย์ข่าว|เทคโนโลยี|พัฒนาชุมชน|ตรวจสอบ|เขตพื้นที่|มัธยม|การอาชีว|คณะกรรมการ|ช่วยเหลือ|และกู้ภัย|ฝูงบิน|กองพันสรรพาวุธ|กระสุน|สรรพากร|พื้นที่|อำเภอ|จังหวัด|บ้าน|เด็กเล็ก|กระทรวง|ภาคพื้น|นโยบาย|และแผน|และบัญชี|มหาวิทยาลัย|นครบาล|ควบคุม|อำนวยวิทย์|วิทยาคม|ราษฎร์)/;
 const ws=s=>s.replace(/ (?=[0-9๐-๙-])/g,'\u00a0').split(' ').map(t=>t.split(BR).reduce((a,w)=>{const l=a.at(-1);if(l&&(/(อำเภอ|จังหวัด|เมือง|โรงเรียน)$/.test(l)||l.length<5||w.length<4))a[a.length-1]+=w;else a.push(w);return a},[]).map(w=>`<span class="w">${w}</span>`).join('')).join(' ');
 const key=s=>s.replace(/\s+/g,'').toLowerCase();
 const card=i=>{const p=P[i];return `<li><button class="card" data-i="${i}"><span class="ph">${tile(i)}</span><span class="tx"><b>${ws(p.name)}</b>${ws(p.pos)}<span class="o">${ws(p.org)}</span></span></button></li>`};
 const ci=i=>C.findIndex(c=>c[0]==P[i].c);
 let cat='',shown=[],at=0;
-$('rows').innerHTML=[0,1,2,3,4,5].map(r=>{const t=Array.from({length:16},(_,k)=>tile((r*16+k)%99)).join('');return `<div class="row">${t}</div>`}).join('');
+$('rows').innerHTML=[0,1,2,3,4,5].map(r=>{const t=Array.from({length:16},(_,k)=>tile((r*16+k)%P.length)).join('');return `<div class="row">${t}</div>`}).join('');
 $('cats').innerHTML=[['','ทั้งหมด'],...C].map(([k,t])=>`<button id="c-${k||'all'}" data-k="${k}">${t} ${k?P.filter(p=>p.c==k).length:P.length}</button>`).join('');
 const draw=()=>{const q=key($('q').value);
 for(const b of $('cats').children)b.setAttribute('aria-pressed',b.dataset.k==cat);
